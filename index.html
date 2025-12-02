@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بازی قهرمانان املایی</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .app-container {
+            width: 100%;
+            min-height: 100%;
+            background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 50%, #FFF8DC 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .cloud:nth-child(1) {
+            width: 100px;
+            height: 40px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            width: 120px;
+            height: 50px;
+            top: 25%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .cloud:nth-child(3) {
+            width: 80px;
+            height: 35px;
+            top: 60%;
+            left: 20%;
+            animation-delay: 2s;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            color: #FFD700;
+            font-size: 1.5rem;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .star:nth-child(1) { top: 15%; right: 10%; animation-delay: 0s; }
+        .star:nth-child(2) { top: 30%; left: 15%; animation-delay: 1s; }
+        .star:nth-child(3) { top: 50%; right: 20%; animation-delay: 2s; }
+        .star:nth-child(4) { top: 70%; left: 10%; animation-delay: 1.5s; }
+
+        .main-content {
+            position: relative;
+            z-index: 2;
+            padding: 1.5rem 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            animation: slideInRight 0.8s ease-out;
+            border: 4px solid #FFD700;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #DC143C;
+            margin: 0 0 0.5rem 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #228B22;
+            margin: 0 0 1.5rem 0;
+            font-weight: 600;
+        }
+
+        .instructions-box {
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFFACD 100%);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            color: #333;
+            line-height: 1.8;
+            font-size: 1.125rem;
+            border: 3px dashed #FFD700;
+        }
+
+        .progress-bar-container {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: 3px solid #87CEEB;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-text {
+            font-size: 1.25rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #E0E0E0;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #32CD32 0%, #228B22 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            animation: slideInRight 0.6s ease-out;
+            border: 4px solid #87CEEB;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-icon {
+            font-size: 2.5rem;
+        }
+
+        .sentence-box {
+            background: linear-gradient(135deg, #F0F8FF 0%, #E6F3FF 100%);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            font-size: 1.25rem;
+            color: #333;
+            margin-bottom: 2rem;
+            line-height: 2;
+            text-align: justify;
+            border: 3px solid #87CEEB;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .blank-space {
+            display: inline-block;
+            min-width: 120px;
+            padding: 0.25rem 0.75rem;
+            background: white;
+            border: 2px dashed #DC143C;
+            border-radius: 0.5rem;
+            color: #DC143C;
+            font-weight: bold;
+        }
+
+        .answer-display {
+            background: linear-gradient(135deg, #FFFACD 0%, #FFF8DC 100%);
+            border: 4px solid #FFD700;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .answer-letter {
+            background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            animation: bounce 0.3s ease;
+        }
+
+        .letters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 100%;
+        }
+
+        .letter-tile {
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+            border: 3px solid #FFA500;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            user-select: none;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .letter-tile:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        .letter-tile.selected {
+            background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%);
+            color: white;
+            border-color: #DC143C;
+            transform: scale(0.95);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            min-width: 150px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);
+            color: white;
+        }
+
+        .btn-clear {
+            background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+            color: white;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #4169E1 0%, #1E90FF 100%);
+            color: white;
+        }
+
+        .feedback-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: none;
+            animation: pulse 0.5s ease;
+        }
+
+        .feedback-box.correct {
+            background: linear-gradient(135deg, #90EE90 0%, #32CD32 100%);
+            color: white;
+            display: block;
+            border: 4px solid #228B22;
+        }
+
+        .feedback-box.incorrect {
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 100%);
+            color: white;
+            display: block;
+            border: 4px solid #DC143C;
+        }
+
+        .sticker {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            animation: bounce 0.6s ease;
+        }
+
+        .completion-screen {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            display: none;
+            border: 5px solid #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .completion-screen.active {
+            display: block;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confetti 3s linear forwards;
+        }
+
+        .completion-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .medal-icon {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .completion-title {
+            font-size: 2.5rem;
+            color: #DC143C;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .completion-message {
+            font-size: 1.75rem;
+            color: #228B22;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .final-score {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 1.5rem;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%);
+            color: white;
+            padding: 1.25rem 3rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .empty-answer-hint {
+            color: #999;
+            font-size: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.25rem;
+            }
+
+            .hero-icon {
+                font-size: 3rem;
+            }
+
+            .letters-grid {
+                grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+                gap: 0.75rem;
+            }
+
+            .letter-tile {
+                padding: 1rem;
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                padding: 0.875rem 1.5rem;
+                font-size: 1.125rem;
+                min-width: 120px;
+            }
+
+            .medal-icon {
+                font-size: 4rem;
+            }
+
+            .completion-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container"><!-- Decorative clouds -->
+   <div class="clouds">
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+   </div><!-- Decorative stars -->
+   <div class="stars">
+    <div class="star">
+     ⭐
+    </div>
+    <div class="star">
+     ✨
+    </div>
+    <div class="star">
+     🌟
+    </div>
+    <div class="star">
+     ⭐
+    </div>
+   </div>
+   <div class="main-content"><!-- Header Section -->
+    <div class="header-card">
+     <div class="hero-icon">
+      🏆
+     </div>
+     <h1 class="main-title" id="mainTitle">بازی قهرمانان املایی</h1>
+     <h2 class="subtitle" id="subtitle">درس فداکاران</h2>
+     <div class="instructions-box" id="instructionsText">
+      سلام قهرمان کوچولو! 🎖️ در این بازی، تو باید با کلیک روی حروف درهم‌ریخته، کلمات صحیح درس فداکاران را بسازی. هر جواب درست، یک امتیاز برای تو! آماده‌ای؟ بیا شروع کنیم! 💪
+     </div>
+    </div><!-- Progress Bar -->
+    <div class="progress-bar-container">
+     <div class="progress-info">
+      <div class="progress-text">
+       سوال <span id="currentQuestion">1</span> از <span id="totalQuestions">10</span>
+      </div>
+      <div class="score-display">
+       🌟 <span id="score">0</span> امتیاز
+      </div>
+     </div>
+     <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+     </div>
+    </div><!-- Question Container -->
+    <div id="questionContainer"></div><!-- Completion Screen -->
+    <div id="completionScreen" class="completion-screen"></div>
+   </div>
+  </div>
+  <script>
+        const questions = [
+            {
+                sentence: "انسان‌های بزرگ جان دیگران را به [...] می‌اندازند.",
+                answer: "خطر",
+                letters: ["ط", "ر", "خ"],
+                icon: "🚒"
+            },
+            {
+                sentence: "ما به این انسان‌های شجاع [...] می‌گذاریم.",
+                answer: "احترام",
+                letters: ["ا", "م", "ح", "ت", "ر", "ا"],
+                icon: "🙏"
+            },
+            {
+                sentence: "جنگ [...] باعث شد که سهام خیام نتواند به مدرسه برود.",
+                answer: "تحمیلی",
+                letters: ["ی", "ل", "ت", "ح", "م", "ی"],
+                icon: "📖"
+            },
+            {
+                sentence: "ریز علی خواجوی توانست مسیر [...] قطار را از واقعه نجات دهد.",
+                answer: "حرکت",
+                letters: ["ت", "ک", "ح", "ر"],
+                icon: "🚂"
+            },
+            {
+                sentence: "نام این انسان‌ها در کشور بزرگ ایران [...] است.",
+                answer: "افتخارآفرین",
+                letters: ["ی", "ف", "آ", "خ", "ت", "ا", "ر", "ن", "ف", "ر", "ا"],
+                icon: "🇮🇷"
+            },
+            {
+                sentence: "دشمن با [...] شهر، زندگی را بر مردم سخت کرد.",
+                answer: "اشغال",
+                letters: ["ل", "ا", "غ", "ش", "ا"],
+                icon: "🏙️"
+            },
+            {
+                sentence: "دانش‌آموزی که در دوره دبستان باهوش و درس خوان بود، چه نام داشت؟",
+                answer: "سهام خیام",
+                letters: ["م", "ی", "ا", "ه", "س", "خ", "ا", "م"],
+                icon: "👧"
+            },
+            {
+                sentence: "محمد حسین فهمیده برای جلوگیری از [...] دشمن، جان خود را فدا کرد.",
+                answer: "پیشروی",
+                letters: ["و", "ی", "ر", "ش", "ی", "پ"],
+                icon: "🎖️"
+            },
+            {
+                sentence: "وقتی ریز علی خواجوی از [...] خانه برمی‌گشت، مسیر قطار بسته بود.",
+                answer: "مزرعه",
+                letters: ["ه", "ع", "ر", "م", "ز"],
+                icon: "🌾"
+            },
+            {
+                sentence: "رگبار [...] اشغالگران باعث شد سهام خیام به آغوش خدا برسد.",
+                answer: "گلوله",
+                letters: ["ه", "ل", "و", "ل", "گ"],
+                icon: "🕊️"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedLetters = [];
+        let isAnswered = false;
+
+        const defaultConfig = {
+            main_title: "بازی قهرمانان املایی",
+            subtitle: "درس فداکاران",
+            instructions_text: "سلام قهرمان کوچولو! 🎖️ در این بازی، تو باید با کلیک روی حروف درهم‌ریخته، کلمات صحیح درس فداکاران را بسازی. هر جواب درست، یک امتیاز برای تو! آماده‌ای؟ بیا شروع کنیم! 💪",
+            completion_message: "تو یک قهرمان املایی هستی!",
+            background_color: "#87CEEB",
+            surface_color: "#FFFFFF",
+            text_color: "#333333",
+            primary_action_color: "#32CD32",
+            accent_color: "#DC143C",
+            font_family: "Vazirmatn",
+            font_size: 16
+        };
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function renderQuestion() {
+            const question = questions[currentQuestionIndex];
+            const shuffledLetters = shuffleArray(question.letters);
+
+            const html = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">سوال ${currentQuestionIndex + 1}</div>
+                        <div class="question-icon">${question.icon}</div>
+                    </div>
+
+                    <div class="sentence-box">${question.sentence}</div>
+                    
+                    <div class="answer-display" id="answerDisplay">
+                        <div class="empty-answer-hint">حروف را انتخاب کن</div>
+                    </div>
+
+                    <div class="letters-grid" id="lettersGrid">
+                        ${shuffledLetters.map((letter, index) => `
+                            <div class="letter-tile" data-index="${index}" data-letter="${letter}">
+                                ${letter}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="buttons-container">
+                        <button class="btn btn-clear" id="clearBtn">پاک کردن 🗑️</button>
+                        <button class="btn btn-check" id="checkBtn">بررسی جواب ✓</button>
+                    </div>
+
+                    <div class="feedback-box" id="feedbackBox"></div>
+                </div>
+            `;
+
+            document.getElementById('questionContainer').innerHTML = html;
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQuestions').textContent = questions.length;
+            updateProgressBar();
+
+            attachEventListeners();
+        }
+
+        function attachEventListeners() {
+            const tiles = document.querySelectorAll('.letter-tile');
+            tiles.forEach(tile => {
+                tile.addEventListener('click', handleLetterClick);
+            });
+
+            document.getElementById('clearBtn').addEventListener('click', clearAnswer);
+            document.getElementById('checkBtn').addEventListener('click', checkAnswer);
+        }
+
+        function handleLetterClick(e) {
+            if (isAnswered) return;
+
+            const tile = e.currentTarget;
+            const letter = tile.dataset.letter;
+
+            if (tile.classList.contains('selected')) {
+                tile.classList.remove('selected');
+                const index = selectedLetters.findIndex(l => l === letter && !l.used);
+                if (index > -1) {
+                    selectedLetters.splice(index, 1);
+                }
+            } else {
+                tile.classList.add('selected');
+                selectedLetters.push(letter);
+            }
+
+            updateAnswerDisplay();
+        }
+
+        function updateAnswerDisplay() {
+            const display = document.getElementById('answerDisplay');
+            if (selectedLetters.length === 0) {
+                display.innerHTML = '<div class="empty-answer-hint">حروف را انتخاب کن</div>';
+            } else {
+                display.innerHTML = selectedLetters.map(letter => 
+                    `<div class="answer-letter">${letter}</div>`
+                ).join('');
+            }
+        }
+
+        function clearAnswer() {
+            if (isAnswered) return;
+
+            selectedLetters = [];
+            const tiles = document.querySelectorAll('.letter-tile');
+            tiles.forEach(tile => tile.classList.remove('selected'));
+            updateAnswerDisplay();
+        }
+
+        function normalizeText(text) {
+            return text.replace(/\s+/g, '').replace(/آ/g, 'ا').trim();
+        }
+
+        function checkAnswer() {
+            if (isAnswered) return;
+            if (selectedLetters.length === 0) {
+                showInlineMessage('لطفاً حروف را انتخاب کن! 😊');
+                return;
+            }
+
+            isAnswered = true;
+            const userAnswer = normalizeText(selectedLetters.join(''));
+            const correctAnswer = normalizeText(questions[currentQuestionIndex].answer);
+
+            const feedbackBox = document.getElementById('feedbackBox');
+            const tiles = document.querySelectorAll('.letter-tile');
+            tiles.forEach(tile => {
+                tile.style.pointerEvents = 'none';
+            });
+
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('clearBtn').style.display = 'none';
+
+            if (userAnswer === correctAnswer) {
+                score++;
+                document.getElementById('score').textContent = score;
+                feedbackBox.className = 'feedback-box correct';
+                feedbackBox.innerHTML = `
+                    <div class="sticker">⭐</div>
+                    <div>آفرین! جواب درست است! 🎉</div>
+                `;
+            } else {
+                feedbackBox.className = 'feedback-box incorrect';
+                feedbackBox.innerHTML = `
+                    <div class="sticker">🤔</div>
+                    <div>دوباره تلاش کن! جواب صحیح: ${questions[currentQuestionIndex].answer}</div>
+                `;
+            }
+
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'btn btn-next';
+            nextBtn.textContent = currentQuestionIndex < questions.length - 1 ? 'سوال بعدی ⬅️' : 'پایان بازی 🏁';
+            nextBtn.addEventListener('click', nextQuestion);
+            document.querySelector('.buttons-container').appendChild(nextBtn);
+        }
+
+        function showInlineMessage(message) {
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.className = 'feedback-box';
+            feedbackBox.style.display = 'block';
+            feedbackBox.style.background = 'linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%)';
+            feedbackBox.style.color = '#333';
+            feedbackBox.style.border = '3px solid #FFA500';
+            feedbackBox.innerHTML = `<div>${message}</div>`;
+            
+            setTimeout(() => {
+                feedbackBox.style.display = 'none';
+            }, 2000);
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            selectedLetters = [];
+            isAnswered = false;
+
+            if (currentQuestionIndex < questions.length) {
+                renderQuestion();
+            } else {
+                showCompletion();
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#FF6347', '#FFD700', '#32CD32', '#4169E1', '#FF69B4'];
+            const confettiContainer = document.createElement('div');
+            confettiContainer.className = 'confetti-container';
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confettiContainer.appendChild(confetti);
+            }
+
+            return confettiContainer;
+        }
+
+        function showCompletion() {
+            document.getElementById('questionContainer').style.display = 'none';
+            document.querySelector('.progress-bar-container').style.display = 'none';
+
+            const percentage = Math.round((score / questions.length) * 100);
+            let encouragement = '';
+            let medal = '';
+
+            if (percentage === 100) {
+                encouragement = 'عالی! همه جواب‌ها را درست زدی!';
+                medal = '🥇';
+            } else if (percentage >= 80) {
+                encouragement = 'خیلی خوب! کار قشنگی انجام دادی!';
+                medal = '🥈';
+            } else if (percentage >= 60) {
+                encouragement = 'خوب بود! می‌تونی بهتر شی!';
+                medal = '🥉';
+            } else {
+                encouragement = 'باید بیشتر تمرین کنی!';
+                medal = '⭐';
+            }
+
+            const completionMessage = document.getElementById('completionScreen');
+            completionMessage.innerHTML = `
+                ${createConfetti().outerHTML}
+                <div class="completion-content">
+                    <div class="medal-icon">${medal}</div>
+                    <div class="completion-title" id="completionMessageText">تو یک قهرمان املایی هستی!</div>
+                    <div class="completion-message">${encouragement}</div>
+                    <div class="final-score">
+                        امتیاز نهایی: ${score} از ${questions.length}
+                        <br>
+                        <span style="font-size: 1.5rem;">(${percentage}%)</span>
+                    </div>
+                    <button class="btn-restart" id="restartBtn">شروع دوباره 🔄</button>
+                </div>
+            `;
+
+            completionMessage.classList.add('active');
+
+            document.getElementById('restartBtn').addEventListener('click', restartGame);
+        }
+
+        function restartGame() {
+            currentQuestionIndex = 0;
+            score = 0;
+            selectedLetters = [];
+            isAnswered = false;
+
+            document.getElementById('score').textContent = '0';
+            document.getElementById('questionContainer').style.display = 'block';
+            document.querySelector('.progress-bar-container').style.display = 'block';
+            document.getElementById('completionScreen').classList.remove('active');
+
+            renderQuestion();
+        }
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseSize = config.font_size || defaultConfig.font_size;
+            const baseFontStack = 'Tahoma, sans-serif';
+
+            document.getElementById('mainTitle').textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+            document.getElementById('instructionsText').textContent = config.instructions_text || defaultConfig.instructions_text;
+
+            const completionMessageEl = document.getElementById('completionMessageText');
+            if (completionMessageEl) {
+                completionMessageEl.textContent = config.completion_message || defaultConfig.completion_message;
+            }
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            
+            document.querySelector('.main-title').style.fontSize = `${baseSize * 2.5}px`;
+            document.querySelector('.subtitle').style.fontSize = `${baseSize * 1.5}px`;
+            document.querySelector('.instructions-box').style.fontSize = `${baseSize * 1.125}px`;
+            document.querySelector('.progress-text').style.fontSize = `${baseSize * 1.25}px`;
+            document.querySelector('.score-display').style.fontSize = `${baseSize * 1.5}px`;
+
+            const questionNumber = document.querySelector('.question-number');
+            if (questionNumber) questionNumber.style.fontSize = `${baseSize * 1.25}px`;
+
+            const sentenceBox = document.querySelector('.sentence-box');
+            if (sentenceBox) sentenceBox.style.fontSize = `${baseSize * 1.25}px`;
+
+            const letterTiles = document.querySelectorAll('.letter-tile');
+            letterTiles.forEach(tile => {
+                tile.style.fontSize = `${baseSize * 1.75}px`;
+            });
+
+            const answerLetters = document.querySelectorAll('.answer-letter');
+            answerLetters.forEach(letter => {
+                letter.style.fontSize = `${baseSize * 1.75}px`;
+            });
+
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.style.fontSize = `${baseSize * 1.25}px`;
+            });
+
+            const feedbackBox = document.querySelector('.feedback-box');
+            if (feedbackBox) feedbackBox.style.fontSize = `${baseSize * 1.5}px`;
+
+            const completionTitle = document.querySelector('.completion-title');
+            if (completionTitle) completionTitle.style.fontSize = `${baseSize * 2.5}px`;
+
+            const completionMessage = document.querySelector('.completion-message');
+            if (completionMessage) completionMessage.style.fontSize = `${baseSize * 1.75}px`;
+
+            const finalScore = document.querySelector('.final-score');
+            if (finalScore) finalScore.style.fontSize = `${baseSize * 2}px`;
+
+            const restartBtn = document.querySelector('.btn-restart');
+            if (restartBtn) restartBtn.style.fontSize = `${baseSize * 1.5}px`;
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.surface_color || defaultConfig.surface_color,
+                            set: (value) => {
+                                config.surface_color = value;
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                            set: (value) => {
+                                config.primary_action_color = value;
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["main_title", config.main_title || defaultConfig.main_title],
+                    ["subtitle", config.subtitle || defaultConfig.subtitle],
+                    ["instructions_text", config.instructions_text || defaultConfig.instructions_text],
+                    ["completion_message", config.completion_message || defaultConfig.completion_message]
+                ])
+            });
+        }
+
+        renderQuestion();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a7b4e0447549ab6',t:'MTc2NDY4MzU0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
